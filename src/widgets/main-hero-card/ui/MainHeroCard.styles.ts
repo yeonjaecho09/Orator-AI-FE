@@ -1,0 +1,160 @@
+import { css } from '@emotion/react'
+
+export const mainHeroCardStyles = {
+  card: css({
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: '32px',
+    padding: '96px',
+    borderRadius: '32px',
+    background: 'linear-gradient(151deg, rgba(0, 99, 154, 1) 0%, rgba(61, 174, 255, 1) 100%)',
+    boxShadow: '0 8px 10px -6px rgba(0, 0, 0, 0.1), 0 20px 25px -5px rgba(0, 0, 0, 0.1)',
+    '@media (max-width: 1439px)': {
+      padding: '72px',
+      gap: '24px',
+    },
+    '@media (max-width: 900px)': {
+      flexDirection: 'column',
+      padding: '48px 32px',
+      alignItems: 'flex-start',
+    },
+    '@media (max-width: 480px)': {
+      padding: '28px 20px',
+      borderRadius: '24px',
+    },
+  }),
+  copy: css({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
+  }),
+  title: css({
+    margin: 0,
+    color: '#ffffff',
+    fontSize: '40px',
+    fontWeight: 700,
+    lineHeight: '52px',
+    whiteSpace: 'pre-line',
+    '@media (max-width: 900px)': {
+      fontSize: '32px',
+      lineHeight: '42px',
+    },
+    '@media (max-width: 480px)': {
+      fontSize: '26px',
+      lineHeight: '34px',
+    },
+  }),
+  description: css({
+    margin: 0,
+    paddingBottom: '16px',
+    color: 'rgba(255, 255, 255, 0.9)',
+    fontSize: '16px',
+    lineHeight: '24px',
+    whiteSpace: 'pre-line',
+    '@media (max-width: 480px)': {
+      fontSize: '15px',
+      lineHeight: '22px',
+      whiteSpace: 'normal',
+    },
+  }),
+  button: css({
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '270.88px',
+    height: '56px',
+    borderRadius: '9999px',
+    backgroundColor: '#ffffff',
+    color: '#000000',
+    textDecoration: 'none',
+    fontSize: '16px',
+    fontWeight: 600,
+    lineHeight: '24px',
+    boxShadow: '0 4px 6px -4px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+    '@media (max-width: 480px)': {
+      width: '100%',
+      height: '52px',
+      fontSize: '14px',
+      lineHeight: '20px',
+    },
+  }),
+  visual: css({
+    width: '288px',
+    height: '288px',
+    flexShrink: 0,
+    '@media (max-width: 1439px)': {
+      width: '240px',
+      height: '240px',
+    },
+    '@media (max-width: 480px)': {
+      width: '180px',
+      height: '180px',
+      alignSelf: 'center',
+    },
+  }),
+  ringOuter: css({
+    width: '288px',
+    height: '288px',
+    padding: '16px',
+    borderRadius: '9999px',
+    border: '12px solid rgba(255, 255, 255, 0.2)',
+    '@media (max-width: 1439px)': {
+      width: '240px',
+      height: '240px',
+      padding: '14px',
+      borderWidth: '10px',
+    },
+    '@media (max-width: 480px)': {
+      width: '180px',
+      height: '180px',
+      padding: '10px',
+      borderWidth: '8px',
+    },
+  }),
+  ringInner: css({
+    width: '100%',
+    height: '100%',
+    padding: '16px',
+    borderRadius: '9999px',
+    border: '12px solid rgba(255, 255, 255, 0.4)',
+    '@media (max-width: 1439px)': {
+      padding: '14px',
+      borderWidth: '10px',
+    },
+    '@media (max-width: 480px)': {
+      padding: '10px',
+      borderWidth: '8px',
+    },
+  }),
+  ringCore: css({
+    width: '100%',
+    height: '100%',
+    display: 'grid',
+    placeItems: 'center',
+    borderRadius: '9999px',
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    backdropFilter: 'blur(6px)',
+  }),
+  icon: css({
+    display: 'flex',
+    alignItems: 'flex-end',
+    gap: '6px',
+    height: '48px',
+    '@media (max-width: 480px)': {
+      height: '32px',
+      gap: '4px',
+    },
+  }),
+  iconBar: (index: number) =>
+    css({
+      width: index === 1 ? '10px' : '8px',
+      height: index === 1 ? '48px' : index === 0 ? '28px' : '36px',
+      borderRadius: '9999px',
+      backgroundColor: '#ffffff',
+      '@media (max-width: 480px)': {
+        width: index === 1 ? '8px' : '6px',
+        height: index === 1 ? '32px' : index === 0 ? '18px' : '24px',
+      },
+    }),
+}

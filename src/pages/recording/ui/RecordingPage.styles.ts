@@ -1,0 +1,95 @@
+import { css } from '@emotion/react'
+
+export const recordingPageStyles = {
+  page: css({
+    position: 'relative',
+    height: '100dvh',
+    display: 'flex',
+    justifyContent: 'center',
+    backgroundColor: '#ffffff',
+    overflow: 'hidden',
+  }),
+  ambientGlow: css({
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    width: '640px',
+    height: '640px',
+    borderRadius: '9999px',
+    backgroundColor: 'rgba(0, 99, 154, 0.05)',
+    filter: 'blur(60px)',
+    pointerEvents: 'none',
+    '@media (max-width: 767px)': {
+      width: '360px',
+      height: '360px',
+    },
+  }),
+  overlayGlow: css({
+    position: 'absolute',
+    left: 0,
+    bottom: '330px',
+    width: '384px',
+    height: '384px',
+    borderRadius: '9999px',
+    backgroundColor: 'rgba(229, 150, 0, 0.05)',
+    filter: 'blur(50px)',
+    pointerEvents: 'none',
+    '@media (max-width: 767px)': {
+      width: '240px',
+      height: '240px',
+      bottom: '220px',
+    },
+  }),
+  main: css({
+    position: 'relative',
+    zIndex: 1,
+    width: '100%',
+    height: '100dvh',
+    display: 'flex',
+    flexDirection: 'column',
+    backgroundColor: '#ffffff',
+    overflow: 'hidden',
+  }),
+  content: css({
+    flex: 1,
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr) 320px',
+    gap: '32px',
+    minHeight: 0,
+    padding: '0 32px 64px',
+    boxSizing: 'border-box',
+    overflow: 'hidden',
+    '@media (max-width: 1439px)': {
+      gridTemplateColumns: 'minmax(0, 1fr) 300px',
+      gap: '24px',
+      padding: '0 24px 60px',
+    },
+    '@media (max-width: 1100px)': {
+      gridTemplateColumns: '1fr',
+      overflowY: 'auto',
+    },
+    '@media (max-width: 767px)': {
+      padding: '0 16px 56px',
+      gap: '20px',
+    },
+    '@media (max-width: 480px)': {
+      padding: '0 12px 48px',
+    },
+  }),
+  sidebar: css({
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    minHeight: 0,
+    gap: '16px',
+    minWidth: 0,
+    '@media (max-width: 767px)': {
+      gap: '12px',
+    },
+  }),
+  progressBar: css({
+    width: '100%',
+    height: '4px',
+    backgroundColor: '#eeeeee',
+  }),
+}
