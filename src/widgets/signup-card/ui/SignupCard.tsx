@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import googleLogo from '../../../assets/google-logo.svg'
 import { signupCardStyles } from './SignupCard.styles'
 
 const title = '\uc2dc\uc791\ud558\uae30'
@@ -8,10 +7,8 @@ const dividerText = '\ub610\ub294'
 const submitLabel = '\ud68c\uc6d0\uac00\uc785 \uc644\ub8cc'
 const loginText = '\uc774\ubbf8 \uacc4\uc815\uc774 \uc788\uc73c\uc2e0\uac00\uc694?'
 const loginLabel = '\ub85c\uadf8\uc778'
-const googleLabel = 'Google\ub85c \uacc4\uc18d\ud558\uae30'
 
 const fieldItems = [
-  { label: '\uc774\ub984', placeholder: '\ud64d\uae38\ub3d9', type: 'text' },
   { label: '\uc774\uba54\uc77c', placeholder: 'email@example.com', type: 'email' },
   { label: '\ube44\ubc00\ubc88\ud638', placeholder: '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022', type: 'password' },
 ] as const
@@ -25,11 +22,6 @@ export function SignupCard() {
         <h1 css={signupCardStyles.title}>{title}</h1>
         <p css={signupCardStyles.subtitle}>{subtitle}</p>
       </div>
-
-      <button type="button" css={signupCardStyles.googleButton}>
-        <img src={googleLogo} alt="" aria-hidden="true" />
-        <span>{googleLabel}</span>
-      </button>
 
       <div css={signupCardStyles.dividerRow}>
         <span css={signupCardStyles.divider} />
