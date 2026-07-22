@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { routes } from '../../../shared/routing/routes'
 import { mainHeroCardStyles } from './MainHeroCard.styles'
 
 export function MainHeroCard() {
@@ -9,7 +10,7 @@ export function MainHeroCard() {
         <p css={mainHeroCardStyles.description}>
           {'실시간 음성 분석과 시각적 피드백을 통해\n전문가 수준의 스피칭 역량을 갖출 수 있습니다.'}
         </p>
-        <Link css={mainHeroCardStyles.button} to="/signup">
+        <Link css={mainHeroCardStyles.button} to={routes.recording}>
           AI 코칭 시작
         </Link>
       </div>

@@ -45,18 +45,19 @@ export const analysisScoreCardStyles = {
       height: '200px',
     },
   }),
-  gaugeRing: css({
-    width: '256px',
-    height: '256px',
-    padding: '18px',
-    borderRadius: '9999px',
-    background: 'conic-gradient(#3daeff 0 92%, #e5e7eb 92% 100%)',
-    '@media (max-width: 480px)': {
-      width: '200px',
-      height: '200px',
-      padding: '14px',
-    },
-  }),
+  gaugeRing: (score: number) =>
+    css({
+      width: '256px',
+      height: '256px',
+      padding: '18px',
+      borderRadius: '9999px',
+      background: `conic-gradient(#3daeff 0 ${score}%, #e5e7eb ${score}% 100%)`,
+      '@media (max-width: 480px)': {
+        width: '200px',
+        height: '200px',
+        padding: '14px',
+      },
+    }),
   gaugeInner: css({
     width: '100%',
     height: '100%',

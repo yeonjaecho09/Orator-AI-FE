@@ -222,10 +222,21 @@ export const loginCardStyles = {
     fontWeight: 600,
     lineHeight: '19.6px',
     cursor: 'pointer',
+    '&:disabled': {
+      opacity: 0.6,
+      cursor: 'not-allowed',
+    },
     '@media (max-width: 375px)': {
       height: '52px',
       fontSize: '13px',
     },
+  }),
+  errorText: css({
+    margin: 0,
+    color: '#ba1a1a',
+    fontFamily: 'Pretendard, sans-serif',
+    fontSize: '13px',
+    lineHeight: '18px',
   }),
   dividerSection: css({
     position: 'relative',

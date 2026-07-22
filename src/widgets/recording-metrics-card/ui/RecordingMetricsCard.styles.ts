@@ -68,11 +68,20 @@ export const recordingMetricsCardStyles = {
       backgroundColor:
         tone === 'bluePill' ? '#bfdbfe' : tone === 'grayPill' ? '#e8e8e8' : 'transparent',
     }),
-  progressBar: css({
+  progressTrack: css({
     display: 'block',
     width: '100%',
     height: '8px',
     borderRadius: '9999px',
     backgroundColor: '#eeeeee',
   }),
+  progressFill: (progress: number) =>
+    css({
+      display: 'block',
+      width: `${progress}%`,
+      height: '100%',
+      borderRadius: '9999px',
+      background: 'linear-gradient(90deg, #7cc8ff 0%, #00639a 100%)',
+      transition: 'width 180ms ease',
+    }),
 }

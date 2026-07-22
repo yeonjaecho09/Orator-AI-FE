@@ -1,4 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider, RedirectIfAuthenticated, RequireAuth } from '../features/auth/model/AuthContext'
+import { routes } from '../shared/routing/routes'
 import { RootLayout } from './layouts/root-layout'
 import { LandingPage } from '../pages/landing'
 import { LoginPage } from '../pages/login'
@@ -10,18 +12,27 @@ import { SignupPage } from '../pages/signup'
 
 export function App() {
   return (
-    <Routes>
-      <Route element={<RootLayout />}>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/analysis" element={<AnalysisPage />} />
-        <Route path="/history" element={<HistoryPage />} />
-      </Route>
-      <Route path="/main" element={<Navigate to="/" replace />} />
-      <Route path="/landing" element={<LandingPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/recording" element={<RecordingPage />} />
-      <Route path="/signup" element={<SignupPage />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <AuthProvider>
+      <Routes>
+        <Route path={routes.landing} element={<LandingPage />} />
+
+        <Route element={<RequireAuth />}>
+          <Route element={<RootLayout />}>
+            <Route path={routes.main} element={<MainPage />} />
+            <Route path={routes.analysis} element={<AnalysisPage />} />
+            <Route path={routes.history} element={<HistoryPage />} />
+          </Route>
+          <Route path={routes.recording} element={<RecordingPage />} />
+        </Route>
+
+        <Route element={<RedirectIfAuthenticated />}>
+          <Route path={routes.login} element={<LoginPage />} />
+          <Route path={routes.signup} element={<SignupPage />} />
+        </Route>
+
+        <Route path={routes.legacyLanding} element={<Navigate to={routes.landing} replace />} />
+        <Route path="*" element={<Navigate to={routes.landing} replace />} />
+      </Routes>
+    </AuthProvider>
   )
 }

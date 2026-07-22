@@ -235,6 +235,10 @@ export const signupCardStyles = {
     fontWeight: 600,
     lineHeight: '24px',
     cursor: 'pointer',
+    '&:disabled': {
+      opacity: 0.6,
+      cursor: 'not-allowed',
+    },
     '@media (max-width: 560px)': {
       height: '44px',
       fontSize: '15px',
@@ -245,6 +249,13 @@ export const signupCardStyles = {
       fontSize: '14px',
       lineHeight: '20px',
     },
+  }),
+  errorText: css({
+    margin: 0,
+    color: '#ba1a1a',
+    fontFamily: 'Pretendard, sans-serif',
+    fontSize: '13px',
+    lineHeight: '18px',
   }),
   loginRow: css({
     margin: 0,

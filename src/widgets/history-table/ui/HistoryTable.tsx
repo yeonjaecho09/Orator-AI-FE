@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { buildAnalysisRoute } from '../../../shared/routing/routes'
 import { historyTableStyles } from './HistoryTable.styles'
 
 const dateLabel = '\ub0a0\uc9dc'
@@ -8,6 +9,7 @@ const openLabel = '\uc5f4\uae30'
 
 type HistoryRow = {
   date: string
+  sessionId: string
   title: string
   score: string
   tone: 'blue' | 'gray'
@@ -32,7 +34,7 @@ export function HistoryTable({ rows }: HistoryTableProps) {
           <Link
             key={`${row.date}-${row.title}`}
             css={historyTableStyles.row(index > 0)}
-            to="/analysis"
+            to={buildAnalysisRoute(row.sessionId)}
             aria-label={`${row.title} ${openLabel}`}
           >
             <div css={historyTableStyles.dateCell()}>{row.date}</div>

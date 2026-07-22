@@ -1,76 +1,113 @@
+import { useEffect, useMemo, useState } from 'react'
+import {
+  getCoachingHistory,
+  isRecordingApiError,
+  type CoachingSessionSummary,
+} from '../../../features/recording/model/recordingApi'
 import { HistoryPagination } from '../../../widgets/history-pagination'
 import { HistorySearch } from '../../../widgets/history-search'
 import { HistoryTable } from '../../../widgets/history-table'
 import { historyPageStyles } from './HistoryPage.styles'
 
-const pageTitle = '\ucf54\uce6d \ud788\uc2a4\ud1a0\ub9ac'
-const pageSubtitle =
-  '\uc2a4\ud53c\ucee4\ub85c\uc11c\uc758 \ub2f9\uc2e0\uc758 \ubc1c\uc804 \uacfc\uc815\uacfc \uae30\ub85d\uc744 \uac80\ud1a0\ud558\uc138\uc694.'
+const pageTitle = '코칭 히스토리'
+const pageSubtitle = '스피커로서의 당신의 발전 과정과 기록을 검토하세요.'
+const pageSize = 10
 
-const rows = [
-  {
-    date: '2024\ub144 10\uc6d4 24\uc77c',
-    title: '\ubd84\uae30 \uc774\uc0ac\ud68c \ud504\ub808\uc820\ud14c\uc774\uc158',
-    score: '92\uc810',
-    tone: 'blue' as const,
-  },
-  {
-    date: '2024\ub144 10\uc6d4 21\uc77c',
-    title: '\ud0a4\ub178\ud2b8 \ub9ac\ud5c8\uc124 - DevConf',
-    score: '88\uc810',
-    tone: 'blue' as const,
-  },
-  {
-    date: '2024\ub144 10\uc6d4 18\uc77c',
-    title: '\uc81c\ud488 \ud53c\uce58 - \uc0ac\ub0b4\uc6a9',
-    score: '76%',
-    tone: 'gray' as const,
-  },
-  {
-    date: '2024\ub144 10\uc6d4 15\uc77c',
-    title: '\ud0c0\uc6b4\ud640 \uc624\ud504\ub2dd',
-    score: '81\uc810',
-    tone: 'blue' as const,
-  },
-  {
-    date: '2024\ub144 10\uc6d4 12\uc77c',
-    title: '\ud22c\uc790\uc790 IR \ud53c\uce6d',
-    score: '95\uc810',
-    tone: 'blue' as const,
-  },
-  {
-    date: '2024\ub144 10\uc6d4 09\uc77c',
-    title: '\uc2e0\uaddc \uae30\ub2a5 \ub7f0\uce6d \uc138\ubbf8\ub098',
-    score: '84\uc810',
-    tone: 'blue' as const,
-  },
-  {
-    date: '2024\ub144 10\uc6d4 05\uc77c',
-    title: '\ud300 \uc8fc\uac04 \ud68c\uc758 \ubcf4\uace0',
-    score: '79\uc810',
-    tone: 'gray' as const,
-  },
-  {
-    date: '2024\ub144 10\uc6d4 02\uc77c',
-    title: '\uace0\uac1d\uc0ac \uae30\uc220 \ubbf8\ud305',
-    score: '90\uc810',
-    tone: 'blue' as const,
-  },
-  {
-    date: '2024\ub144 09\uc6d4 28\uc77c',
-    title: '\ucc44\uc6a9 \uc124\uba85\ud68c \ubc1c\ud45c',
-    score: '87\uc810',
-    tone: 'blue' as const,
-  },
-  {
-    date: '2024\ub144 09\uc6d4 25\uc77c',
-    title: '\ub514\uc790\uc778 \uc2dc\uc2a4\ud15c \uc6cc\ud06c\uc20d',
-    score: '93\uc810',
-    tone: 'blue' as const,
-  },
-] as const
+function formatDate(value?: string | null) {
+  if (!value) {
+    return '날짜 없음'
+  }
+
+  return new Date(value).toLocaleDateString('ko-KR', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+}
+
+function formatScore(session: CoachingSessionSummary) {
+  const score = session.overallScore
+
+  return typeof score === 'number' ? `${Math.round(score)}점` : '분석 중'
+}
+
+function formatTone(session: CoachingSessionSummary): 'blue' | 'gray' {
+  const score = session.overallScore ?? 0
+
+  return score >= 80 ? 'blue' : 'gray'
+}
 
 export function HistoryPage() {
+  const [sessions, setSessions] = useState<CoachingSessionSummary[]>([])
+  const [query, setQuery] = useState('')
+  const [currentPage, setCurrentPage] = useState(1)
+  const [isLoading, setIsLoading] = useState(true)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  function handleQueryChange(value: string) {
+    setQuery(value)
+    setCurrentPage(1)
+  }
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadSessions() {
+      try {
+        const nextSessions = await getCoachingHistory()
+
+        if (!cancelled) {
+          setSessions(nextSessions)
+          setErrorMessage(null)
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setErrorMessage(
+            isRecordingApiError(error) ? error.message : '히스토리 목록을 불러오는 중 오류가 발생했습니다.',
+          )
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    void loadSessions()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const filteredSessions = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase()
+
+    if (!normalizedQuery) {
+      return sessions
+    }
+
+    return sessions.filter((session) =>
+      `${session.title ?? ''} ${session.id}`.toLowerCase().includes(normalizedQuery),
+    )
+  }, [query, sessions])
+
+  const totalPages = Math.max(1, Math.ceil(filteredSessions.length / pageSize))
+  const safePage = Math.min(currentPage, totalPages)
+
+  const pagedRows = useMemo(() => {
+    const startIndex = (safePage - 1) * pageSize
+    const pageSessions = filteredSessions.slice(startIndex, startIndex + pageSize)
+
+    return pageSessions.map((session) => ({
+      sessionId: session.id,
+      date: formatDate(session.endedAt ?? session.startedAt),
+      title: session.title ?? '제목 없는 세션',
+      score: formatScore(session),
+      tone: formatTone(session),
+    }))
+  }, [filteredSessions, safePage])
+
   return (
     <div css={historyPageStyles.page}>
       <main css={historyPageStyles.main}>
@@ -79,13 +116,28 @@ export function HistoryPage() {
             <h1 css={historyPageStyles.title}>{pageTitle}</h1>
             <p css={historyPageStyles.subtitle}>{pageSubtitle}</p>
           </div>
-          <HistorySearch />
+          <HistorySearch value={query} onChange={handleQueryChange} />
         </section>
 
-        <section css={historyPageStyles.tableWrap}>
-          <HistoryTable rows={rows} />
-          <HistoryPagination />
-        </section>
+        {isLoading ? (
+          <section css={historyPageStyles.statusCard}>히스토리 목록을 불러오는 중입니다...</section>
+        ) : errorMessage ? (
+          <section css={historyPageStyles.statusCard}>{errorMessage}</section>
+        ) : filteredSessions.length === 0 ? (
+          <section css={historyPageStyles.statusCard}>
+            {query ? '검색 조건에 맞는 세션이 없습니다.' : '아직 저장된 코칭 세션이 없습니다.'}
+          </section>
+        ) : (
+          <section css={historyPageStyles.tableWrap}>
+            <HistoryTable rows={pagedRows} />
+            <HistoryPagination
+              currentPage={safePage}
+              onPageChange={setCurrentPage}
+              pageSize={pageSize}
+              totalCount={filteredSessions.length}
+            />
+          </section>
+        )}
       </main>
     </div>
   )

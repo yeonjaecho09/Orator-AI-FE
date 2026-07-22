@@ -24,11 +24,12 @@ export const analysisPreviewStyles = {
       borderRadius: '24px',
     },
   }),
-  image: css({
+  media: css({
     display: 'block',
     width: '100%',
     height: '100%',
     objectFit: 'cover',
+    backgroundColor: '#0f172a',
   }),
   overlay: css({
     position: 'absolute',

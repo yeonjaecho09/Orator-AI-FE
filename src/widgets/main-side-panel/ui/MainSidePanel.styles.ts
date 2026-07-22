@@ -62,6 +62,14 @@ export const mainSidePanelStyles = {
       border: '1px solid #e5e7eb',
       backgroundColor: '#ffffff',
       opacity: muted ? 0.8 : 1,
+      color: 'inherit',
+      textDecoration: 'none',
+      transition: 'transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease',
+      '&:hover': {
+        transform: 'translateY(-1px)',
+        borderColor: '#cbd5e1',
+        boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
+      },
       '@media (max-width: 480px)': {
         flexDirection: 'column',
         alignItems: 'flex-start',
@@ -95,4 +103,15 @@ export const mainSidePanelStyles = {
       fontWeight: 600,
       lineHeight: '24px',
     }),
+  statusText: css({
+    margin: 0,
+    padding: '16px',
+    borderRadius: '12px',
+    border: '1px solid #e5e7eb',
+    backgroundColor: '#ffffff',
+    color: '#5f5f5f',
+    fontSize: '14px',
+    fontWeight: 500,
+    lineHeight: '20px',
+  }),
 }

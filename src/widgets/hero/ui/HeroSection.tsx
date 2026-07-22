@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../../features/auth/model/AuthContext'
 import heroImage from '../../../assets/landing-hero-1dac63.png'
+import { routes } from '../../../shared/routing/routes'
 import { PageContainer } from '../../../shared/ui/page-container'
 import { heroSectionStyles } from './HeroSection.styles'
 
@@ -10,12 +12,14 @@ const ctaLabel = '\uc9c0\uae08 \uc2dc\uc791\ud558\uae30'
 const imageAlt = 'Orator AI \uc11c\ube44\uc2a4 \ubbf8\ub9ac\ubcf4\uae30'
 
 export function HeroSection() {
+  const { isAuthenticated } = useAuth()
+
   return (
     <PageContainer css={heroSectionStyles.section}>
       <div css={heroSectionStyles.copy}>
         <h1 css={heroSectionStyles.title}>{title}</h1>
         <p css={heroSectionStyles.description}>{description}</p>
-        <Link css={heroSectionStyles.ctaButton} to="/signup">
+        <Link css={heroSectionStyles.ctaButton} to={isAuthenticated ? routes.main : routes.signup}>
           {ctaLabel}
         </Link>
       </div>

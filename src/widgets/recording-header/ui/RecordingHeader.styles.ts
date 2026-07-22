@@ -23,11 +23,24 @@ export const recordingHeaderStyles = {
     alignItems: 'center',
     gap: '12px',
   }),
-  dot: css({
-    width: '10px',
-    height: '10px',
-    borderRadius: '9999px',
-    backgroundColor: '#ba1a1a',
+  dot: (isRecording: boolean, state: 'connecting' | 'connected' | 'error') =>
+    css({
+      width: '10px',
+      height: '10px',
+      borderRadius: '9999px',
+      backgroundColor: !isRecording
+        ? '#5f5e5e'
+        : state === 'connected'
+          ? '#00639a'
+          : state === 'error'
+            ? '#ba1a1a'
+            : '#5f5e5e',
+      boxShadow: isRecording ? '0 0 0 6px rgba(0, 99, 154, 0.08)' : 'none',
+    }),
+  titleWrap: css({
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px',
   }),
   title: css({
     margin: 0,
@@ -43,6 +56,12 @@ export const recordingHeaderStyles = {
       fontSize: '16px',
       lineHeight: '22px',
     },
+  }),
+  caption: css({
+    margin: 0,
+    color: '#5f5f5f',
+    fontSize: '13px',
+    lineHeight: '18px',
   }),
   timer: css({
     display: 'inline-flex',

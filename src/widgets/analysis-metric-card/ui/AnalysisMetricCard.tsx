@@ -1,10 +1,11 @@
 import { analysisMetricCardStyles } from './AnalysisMetricCard.styles'
 
 type AnalysisMetricCardProps = {
-  title: string
-  score: string
-  description: string
   columnStart?: 1 | 4 | 7 | 10
+  description: string
+  score: string
+  status?: string
+  title: string
 }
 
 export function AnalysisMetricCard({
@@ -12,13 +13,14 @@ export function AnalysisMetricCard({
   score,
   description,
   columnStart,
+  status = '우수',
 }: AnalysisMetricCardProps) {
   return (
     <section css={analysisMetricCardStyles.card(columnStart)}>
       <div css={analysisMetricCardStyles.header}>
         <span css={analysisMetricCardStyles.icon} />
         <div css={analysisMetricCardStyles.scoreWrap}>
-          <span css={analysisMetricCardStyles.status}>{'\uC6B0\uC218'}</span>
+          <span css={analysisMetricCardStyles.status}>{status}</span>
           <span css={analysisMetricCardStyles.score}>{score}</span>
         </div>
       </div>

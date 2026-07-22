@@ -5,6 +5,8 @@ const pillButton = css({
   alignItems: 'center',
   justifyContent: 'center',
   padding: '12px 24px',
+  border: 'none',
+  backgroundColor: 'transparent',
   borderRadius: '9999px',
   fontSize: '14px',
   lineHeight: '19.6px',
@@ -73,6 +75,7 @@ export const headerStyles = {
     display: 'flex',
     alignItems: 'center',
     gap: '16px',
+    justifyContent: 'flex-end',
     '@media (max-width: 1023px)': {
       gap: '12px',
     },
@@ -84,6 +87,7 @@ export const headerStyles = {
     color: '#0a0a0a',
     border: '1px solid #0a0a0a',
     fontWeight: 400,
+    cursor: 'pointer',
     '@media (max-width: 767px)': {
       padding: '10px 18px',
       fontSize: '13px',
@@ -99,6 +103,7 @@ export const headerStyles = {
     color: '#ffffff',
     backgroundColor: '#0a0a0a',
     fontWeight: 500,
+    cursor: 'pointer',
     '@media (max-width: 767px)': {
       padding: '10px 18px',
       fontSize: '13px',

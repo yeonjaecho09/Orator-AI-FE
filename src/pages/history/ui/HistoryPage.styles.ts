@@ -67,6 +67,15 @@ export const historyPageStyles = {
       lineHeight: '24px',
     },
   }),
+  statusCard: css({
+    padding: '24px',
+    borderRadius: '24px',
+    border: '1px solid #e5e7eb',
+    backgroundColor: '#ffffff',
+    color: '#1a1c1c',
+    fontSize: '16px',
+    lineHeight: '24px',
+  }),
   tableWrap: css({
     width: '100%',
     borderRadius: '32px',
